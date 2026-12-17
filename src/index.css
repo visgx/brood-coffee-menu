@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/*
+ * Brewd (قهوة بروود) — Authentic Brand Design Tokens
+ * Sampled directly from Brewd Al Fayha's official printed menu, burgundy wall "B" signage,
+ * catering cart ("بروود معك بكل مكان"), and "Arabian Leopard / النمر العربي" Leopard Edition corner.
+ * Token architecture follows 21st.dev "Dark Luxury Coffee" + UI UX Pro Max WCAG 2.2 AA standards.
+ */
+
+:root {
+  --background: #e9e1d3;
+  --foreground: #2a1516;
+  --card: #f7f3ec;
+  --card-foreground: #2a1516;
+  --popover: #f7f3ec;
+  --popover-foreground: #2a1516;
+  --primary: #71282f;
+  --primary-deep: #4c090b;
+  --primary-foreground: #faf6ef;
+  --secondary: #dfd4c2;
+  --secondary-foreground: #2a1516;
+  --muted: #e0d6c5;
+  --muted-foreground: #5a3f3b;
+  --accent: #c9925c;
+  --accent-strong: #71282f;
+  --accent-rust: #6e382b;
+  --accent-foreground: #1b0b0c;
+  --surface-espresso: #331014;
+  --surface-espresso-fg: #f8f3eb;
+  --destructive: #a31c24;
+  --destructive-foreground: #ffffff;
+  --success: #245c3c;
+  --border: #cfc1ac;
+  --input: #fbf8f3;
+  --ring: #71282f;
+  --radius: 1rem;
+  --shadow-card: 0 2px 12px -4px rgba(76, 9, 11, 0.08), 0 1px 2px 0 rgba(42, 21, 22, 0.05);
+  --shadow-float: 0 14px 36px -8px rgba(34, 8, 10, 0.44), 0 4px 12px -2px rgba(34, 8, 10, 0.22);
+}
+
+.dark {
+  --background: #160c0d;
+  --foreground: #f5eee3;
+  --card: #221315;
+  --card-foreground: #f5eee3;
+  --popover: #221315;
+  --popover-foreground: #f5eee3;
+  --primary: #d4a373;
+  --primary-deep: #5c1920;
+  --primary-foreground: #1b0b0c;
+  --secondary: #38181c;
+  --secondary-foreground: #f5eee3;
+  --muted: #2c181b;
+  --muted-foreground: #c7b4a5;
+  --accent: #d8a979;
+  --accent-strong: #dfb487;
+  --accent-rust: #8f4e3c;
+  --accent-foreground: #1b0b0c;
+  --surface-espresso: #3f1318;
+  --surface-espresso-fg: #f8f3eb;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #58ba81;
+  --border: #48262b;
+  --input: #221315;
+  --ring: #d4a373;
+  --shadow-card: 0 2px 14px -4px rgba(0, 0, 0, 0.48);
+  --shadow-float: 0 16px 40px -8px rgba(0, 0, 0, 0.72);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-rust: var(--accent-rust);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-espresso: var(--surface-espresso);
+  --color-espresso-foreground: var(--surface-espresso-fg);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --font-sans: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-serif-latin: "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 138px;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[lang="en"] {
+    font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    min-height: 100dvh;
+    overflow-x: clip;
+    touch-action: manipulation;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+.font-editorial-en {
+  font-family: var(--font-serif-latin);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-float {
+  box-shadow: var(--shadow-float);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Brewd branded parchment-paper liner texture (matches real dessert sheets) */
+.bg-parchment-brewd {
+  background-color: #f7f3ec;
+  background-image: url('/brand/parchment-paper.jpg');
+  background-size: 240px 240px;
+  background-repeat: repeat;
+}
+
+/* Tactile Arabian Leopard Edition accent ribbon (echoes real tray trim & booklet) */
+.bg-leopard-strip {
+  background-color: #2b1812;
+  background-image: url('/brand/leopard-pattern.jpg');
+  background-size: 160px auto;
+  background-repeat: repeat;
+  background-position: center;
+}
+
+/* Subtle double-hairline burgundy divider echoing Brewd's official printed menu */
+.brewd-menu-rule {
+  position: relative;
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.brewd-menu-rule::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -4px;
+  height: 1px;
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean print styles for the QR Table Stand */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #2a1516 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .print-hidden {
+    display: none !important;
+  }
+  .print-only-qr {
+    display: flex !important;
+    position: static !important;
+    inset: 0 !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ffffff !important;
+  }
+}
